@@ -8,6 +8,7 @@ import fr.simplon.domedespuys.dto.UserPostDTO;
 import fr.simplon.domedespuys.dto.UserPutDTO;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -34,12 +35,14 @@ public class UserController {
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("@userVoter.canEdit(#id, authentication)")
     @JsonView(UserView.UserDetailView.class)
     public User updateUser(@PathVariable String id, @Valid @RequestBody UserPutDTO dto) {
         return userService.update(id, dto);
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("@userVoter.canEdit(#id, authentication)")
     public boolean deleteUser(@PathVariable String id) {
         return userService.delete(id);
     }
