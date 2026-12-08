@@ -66,6 +66,10 @@ public class SecurityConfig {
                                 .requestMatchers(HttpMethod.POST, "/api/login").permitAll()
                                 .requestMatchers(HttpMethod.POST, "/api/users").permitAll()
                                 .requestMatchers("/swagger-ui/**", "/v3/api-docs/**").permitAll()
+                                .requestMatchers(HttpMethod.POST, "/api/brands/**").hasAuthority("ROLE_ADMIN")
+                                .requestMatchers(HttpMethod.PUT, "/api/brands/**").hasAuthority("ROLE_ADMIN")
+                                .requestMatchers(HttpMethod.DELETE, "/api/brands/**").hasAuthority("ROLE_ADMIN")
+                                .requestMatchers("/error").permitAll()
                                 .anyRequest().authenticated()
                 )
                 .exceptionHandling(e ->
