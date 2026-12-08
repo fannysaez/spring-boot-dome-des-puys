@@ -32,6 +32,7 @@ logs:
 
 db:
 	$(DC) exec mariadb mariadb -uroot -proot db_domedespuys
+	$(DC) exec -T mariadb mariadb -uroot -proot --init-command="SET FOREIGN_KEY_CHECKS=0" db_domedespuys < db.sql
 
 reset:
 	$(DC) down -v
