@@ -2,7 +2,8 @@ package fr.simplon.domedespuys.Controller;
 
 import fr.simplon.domedespuys.Service.JwtAuthenticatorService;
 import fr.simplon.domedespuys.dto.JwtResponse;
-import fr.simplon.domedespuys.dto.UserPostDTO;
+import fr.simplon.domedespuys.dto.LoginDTO;
+import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -17,7 +18,7 @@ public class SecurityController {
     private JwtAuthenticatorService jwtAuthenticatorService;
 
     @PostMapping("/login")
-    public JwtResponse login(@RequestBody UserPostDTO dto) {
+    public JwtResponse login(@Valid @RequestBody LoginDTO dto) {
         return jwtAuthenticatorService.authenticate(dto);
     }
 
