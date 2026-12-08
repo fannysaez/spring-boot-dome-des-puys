@@ -66,8 +66,17 @@ public class UserServiceImpl implements IUserService, UserDetailsService {
     }
 
     @Override
-    public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
-        return userRepository.findByEmail(email)
-                .orElseThrow(() -> new UsernameNotFoundException("Utilisateur introuvable : " + email));
+    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+        User user;
+        try {
+            Long id = Long.valueOf(username);
+            user = userRepository.findById(id)
+                    .orElseThrow(() -> new UsernameNotFoundException(username));
+        } catch (NumberFormatException e) {
+            user = userRepository.findByEmail(username)
+                    .orElseThrow(() -> new UsernameNotFoundException(username));
+        }
+        return user;
     }
+
 }
