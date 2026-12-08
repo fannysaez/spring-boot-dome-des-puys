@@ -11,11 +11,16 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+import java.util.Collection;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
+
 @Entity
 @Getter
 @Setter
 @NoArgsConstructor
-public class User {
+public class User implements UserDetails {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -41,9 +46,9 @@ public class User {
     @JsonView(UserView.Phone.class)
     private String phone;
 
-    @Column(nullable = false, length = 50)
+    @Column(nullable = false, length = 255)
     @JsonView(UserView.Role.class)
-    private String role;
+    private String roles;
 
     @Column(nullable = false, updatable = false)
     @JsonView(UserView.CreatedAt.class)
@@ -56,4 +61,22 @@ public class User {
     @OneToMany(mappedBy = "user")
     @JsonView(UserView.Purchases.class)
     private List<Purchase> purchases = new ArrayList<>();
+
+    // --- Méthodes requises par UserDetails ---
+
+    @Override
+    public String getUsername() {
+        return this.email;
+    }
+
+    @Override
+    public Collection<? extends GrantedAuthority> getAuthorities() {
+        List<GrantedAuthority> authorities = new ArrayList<>();
+        String cleaned = this.roles.replace("[", "").replace("]", "").replace("\"", "");
+        for (String role : cleaned.split(",")) {
+            authorities.add(new SimpleGrantedAuthority(role.trim()));
+        }
+        return authorities;
+    }
+
 }

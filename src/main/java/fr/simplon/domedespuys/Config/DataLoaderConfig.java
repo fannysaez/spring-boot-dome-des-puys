@@ -18,6 +18,7 @@ import fr.simplon.domedespuys.Repository.AddressRepository;
 import fr.simplon.domedespuys.Repository.BrandRepository;
 import fr.simplon.domedespuys.Repository.UserRepository;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
@@ -36,11 +37,13 @@ public class DataLoaderConfig implements CommandLineRunner {
     private ImageRepository imageRepository;
     private PurchaseRepository purchaseRepository;
     private OrderProductRepository orderProductRepository;
+    private BCryptPasswordEncoder passwordEncoder;
 
     public DataLoaderConfig(UserRepository userRepository, BrandRepository brandRepository,
                             AddressRepository addressRepository, ProductRepository productRepository,
                             ImageRepository imageRepository, PurchaseRepository purchaseRepository,
-                            OrderProductRepository orderProductRepository) {
+                            OrderProductRepository orderProductRepository,
+                            BCryptPasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
         this.brandRepository = brandRepository;
         this.addressRepository = addressRepository;
@@ -48,6 +51,7 @@ public class DataLoaderConfig implements CommandLineRunner {
         this.imageRepository = imageRepository;
         this.purchaseRepository = purchaseRepository;
         this.orderProductRepository = orderProductRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     @Override
@@ -74,8 +78,16 @@ public class DataLoaderConfig implements CommandLineRunner {
                         (user.getFirstname() + "." + user.getLastname()).toLowerCase()
                 );
                 user.setEmail(email);
-                user.setPassword(faker.internet().password(12, 20));
-                user.setRole(hasProbability(1, 20) ? "ADMIN" : "CLIENT");
+                user.setPassword(passwordEncoder.encode("123"));
+
+                String roles = "[\"ROLE_USER\"]";
+                if (i == 0) {
+                    roles = "[\"ROLE_USER\", \"ROLE_ADMIN\"]";
+                    user.setFirstname("Admin");
+                    user.setLastname("Admin");
+                    user.setEmail("admin@domedespuys.fr");
+                }
+                user.setRoles(roles);
 
                 if (hasProbability(2, 3)) {
                     user.setPhone(faker.phoneNumber().phoneNumber());

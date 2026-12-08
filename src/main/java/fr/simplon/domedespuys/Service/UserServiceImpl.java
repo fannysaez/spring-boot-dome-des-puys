@@ -6,24 +6,29 @@ import fr.simplon.domedespuys.Entity.User;
 import fr.simplon.domedespuys.Repository.UserRepository;
 import fr.simplon.domedespuys.Service.Interfaces.IUserService;
 import lombok.AllArgsConstructor;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 
 @Service
 @AllArgsConstructor
-public class UserServiceImpl implements IUserService {
+public class UserServiceImpl implements IUserService, UserDetailsService {
 
     private UserRepository userRepository;
+    private BCryptPasswordEncoder passwordEncoder;
 
     @Override
     public User create(UserPostDTO dto) {
         User user = new User();
         user.setEmail(dto.email);
-        user.setPassword(dto.password);
+        user.setPassword(passwordEncoder.encode(dto.password));
         user.setFirstname(dto.firstname);
         user.setLastname(dto.lastname);
-        user.setRole("CLIENT");
+        user.setRoles("[\"ROLE_USER\"]");
         user.setCreatedAt(LocalDateTime.now());
         return userRepository.save(user);
     }
@@ -58,5 +63,11 @@ public class UserServiceImpl implements IUserService {
         user.setPassword("ANONYMISE");
         userRepository.save(user);
         return true;
+    }
+
+    @Override
+    public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
+        return userRepository.findByEmail(email)
+                .orElseThrow(() -> new UsernameNotFoundException("Utilisateur introuvable : " + email));
     }
 }
