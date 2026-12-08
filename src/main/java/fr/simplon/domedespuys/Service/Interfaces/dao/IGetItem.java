@@ -1,4 +1,4 @@
-package fr.simplon.domedespuys.Service.Interfaces;
+package fr.simplon.domedespuys.Service.Interfaces.dao;
 
 public interface IGetItem<T> {
 
