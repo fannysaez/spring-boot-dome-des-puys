@@ -36,11 +36,11 @@ public class Purchase {
     @JsonView(PurchaseView.CreatedAt.class)
     private LocalDateTime createdAt;
 
-    @ManyToOne(optional = false)
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
-    @ManyToOne(optional = false)
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
     @JoinColumn(name = "address_id", nullable = false)
     @JsonView(PurchaseView.Address.class)
     private Address address;
