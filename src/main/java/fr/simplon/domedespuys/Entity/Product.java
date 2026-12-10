@@ -1,6 +1,7 @@
 package fr.simplon.domedespuys.Entity;
 
 import com.fasterxml.jackson.annotation.JsonView;
+import fr.simplon.domedespuys.Entity.Interfaces.SluggerInterface;
 import fr.simplon.domedespuys.Views.ProductView;
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -16,7 +17,7 @@ import java.util.List;
 @Getter
 @Setter
 @NoArgsConstructor
-public class Product {
+public class Product implements SluggerInterface {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -54,4 +55,9 @@ public class Product {
     @OneToMany(mappedBy = "product")
     @JsonView(ProductView.OrderProducts.class)
     private List<OrderProduct> orderProducts = new ArrayList<>();
+
+    @Override
+    public String getFields() {
+        return label;
+    }
 }

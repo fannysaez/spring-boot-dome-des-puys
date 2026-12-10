@@ -20,7 +20,6 @@ public class BrandServiceImpl implements IBrandService {
         Brand brand = new Brand();
         brand.setLabel(dto.label);
         brand.setLogo(dto.logo);
-        brand.setSlug(generateSlug(dto.label));
         return brandRepository.save(brand);
     }
 
@@ -30,7 +29,6 @@ public class BrandServiceImpl implements IBrandService {
         if (brand != null) {
             brand.setLabel(dto.label);
             brand.setLogo(dto.logo);
-            brand.setSlug(generateSlug(dto.label));
             brandRepository.save(brand);
         }
         return brand;
@@ -54,11 +52,5 @@ public class BrandServiceImpl implements IBrandService {
         } catch (Exception e) {
             return false;
         }
-    }
-
-    private String generateSlug(String label) {
-        return label.trim().toLowerCase()
-                .replaceAll("[^a-z0-9]+", "-")
-                .replaceAll("(^-|-$)", "");
     }
 }

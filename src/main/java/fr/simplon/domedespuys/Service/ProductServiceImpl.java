@@ -31,7 +31,6 @@ public class ProductServiceImpl implements IProductService {
         if (brand == null) {
             brand = new Brand();
             brand.setLabel(dto.brand);
-            brand.setSlug(generateSlug(dto.brand));
             brand = brandRepository.save(brand);
         }
 
@@ -39,7 +38,6 @@ public class ProductServiceImpl implements IProductService {
         product.setLabel(dto.label);
         product.setDescription(dto.description);
         product.setPrice(dto.price);
-        product.setSlug(generateSlug(dto.label));
         product.setCreatedAt(LocalDateTime.now());
         product.setBrand(brand);
 
@@ -63,14 +61,12 @@ public class ProductServiceImpl implements IProductService {
             if (brand == null) {
                 brand = new Brand();
                 brand.setLabel(dto.brand);
-                brand.setSlug(generateSlug(dto.brand));
                 brand = brandRepository.save(brand);
             }
 
             product.setLabel(dto.label);
             product.setDescription(dto.description);
             product.setPrice(dto.price);
-            product.setSlug(generateSlug(dto.label));
             product.setBrand(brand);
 
             productRepository.save(product);
@@ -99,11 +95,5 @@ public class ProductServiceImpl implements IProductService {
     @Override
     public List<Product> getCollection() {
         return productRepository.findAll();
-    }
-
-    private String generateSlug(String label) {
-        return label.trim().toLowerCase()
-                .replaceAll("[^a-z0-9]+", "-")
-                .replaceAll("(^-|-$)", "");
     }
 }
