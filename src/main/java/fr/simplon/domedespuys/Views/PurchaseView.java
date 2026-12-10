@@ -5,7 +5,7 @@ public class PurchaseView {
     public interface Number {}
     public interface Status {}
     public interface CreatedAt {}
-    public interface Address {}
+    public interface Address extends AddressView.AddressListView {}
     public interface OrderProducts {}
 
     public interface PurchaseListView extends Id, Number, Status, CreatedAt, Address {}

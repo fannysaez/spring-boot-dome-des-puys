@@ -1,4 +1,7 @@
 package fr.simplon.domedespuys.Service.Interfaces;
 
-public interface IPurchaseProductService extends ICreatePurchaseProduct {
+import fr.simplon.domedespuys.Entity.OrderProduct;
+import fr.simplon.domedespuys.Service.Interfaces.dao.IPageCollection;
+
+public interface IPurchaseProductService extends ICreatePurchaseProduct, IPageCollection<OrderProduct> {
 }

@@ -8,6 +8,8 @@ import fr.simplon.domedespuys.Repository.OrderProductRepository;
 import fr.simplon.domedespuys.Repository.ProductRepository;
 import fr.simplon.domedespuys.Service.Interfaces.IPurchaseProductService;
 import lombok.AllArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -29,5 +31,10 @@ public class PurchaseProductServiceImpl implements IPurchaseProductService {
         orderProduct.setPurchase(purchase);
 
         return orderProductRepository.save(orderProduct);
+    }
+
+    @Override
+    public Page<OrderProduct> getPage(Pageable pageable) {
+        return orderProductRepository.findAll(pageable);
     }
 }
