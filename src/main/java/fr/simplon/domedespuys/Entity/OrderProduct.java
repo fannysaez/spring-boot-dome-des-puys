@@ -28,12 +28,12 @@ public class OrderProduct {
     @JsonView(OrderProductView.Price.class)
     private BigDecimal price;
 
-    @ManyToOne(optional = false)
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
     @JoinColumn(name = "purchase_id", nullable = false)
     @JsonView(OrderProductView.Purchase.class)
     private Purchase purchase;
 
-    @ManyToOne(optional = false)
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
     @JoinColumn(name = "product_id", nullable = false)
     @JsonView(OrderProductView.Product.class)
     private Product product;

@@ -44,7 +44,7 @@ public class Product implements SluggerInterface {
     @JsonView(ProductView.CreatedAt.class)
     private LocalDateTime createdAt;
 
-    @ManyToOne(optional = false)
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
     @JoinColumn(name = "brand_id", nullable = false)
     private Brand brand;
 

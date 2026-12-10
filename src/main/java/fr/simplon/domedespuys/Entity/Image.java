@@ -30,7 +30,7 @@ public class Image {
     @JsonView(ImageView.IsDefault.class)
     private boolean isDefault;
 
-    @ManyToOne(optional = false)
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
     @JoinColumn(name = "product_id", nullable = false)
     private Product product;
 }
