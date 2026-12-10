@@ -6,6 +6,8 @@ import fr.simplon.domedespuys.Entity.User;
 import fr.simplon.domedespuys.Repository.UserRepository;
 import fr.simplon.domedespuys.Service.Interfaces.IUserService;
 import lombok.AllArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -63,6 +65,11 @@ public class UserServiceImpl implements IUserService, UserDetailsService {
         user.setPassword("ANONYMISE");
         userRepository.save(user);
         return true;
+    }
+
+    @Override
+    public Page<User> getPage(Pageable pageable) {
+        return userRepository.findAll(pageable);
     }
 
     @Override
