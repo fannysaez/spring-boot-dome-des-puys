@@ -8,7 +8,9 @@ import fr.simplon.domedespuys.Views.ImageView;
 import fr.simplon.domedespuys.dto.PageResponse;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
+import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.Optional;
 
@@ -35,6 +37,15 @@ public class ImageController {
     @JsonView(ImageView.ImageDetailView.class)
     public Optional<Image> getImageById(@PathVariable Long id) {
         return imageRepository.findById(id);
+    }
+
+    @PostMapping(path = "/{productId}/upload", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @JsonView(ImageView.ImageDetailView.class)
+    public Image uploadImage(
+            @PathVariable Long productId,
+            @RequestParam("file") MultipartFile file,
+            @RequestParam(value = "isDefault", defaultValue = "false") boolean isDefault) {
+        return imageService.upload(productId, file, isDefault);
     }
 
     @DeleteMapping("/{id}")
