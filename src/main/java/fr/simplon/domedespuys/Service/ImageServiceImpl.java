@@ -6,6 +6,8 @@ import fr.simplon.domedespuys.Entity.Product;
 import fr.simplon.domedespuys.Repository.ImageRepository;
 import fr.simplon.domedespuys.Service.Interfaces.IImageService;
 import lombok.AllArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -36,5 +38,10 @@ public class ImageServiceImpl implements IImageService {
         } catch (Exception e) {
             return false;
         }
+    }
+
+    @Override
+    public Page<Image> getPage(Pageable pageable) {
+        return imageRepository.findAll(pageable);
     }
 }

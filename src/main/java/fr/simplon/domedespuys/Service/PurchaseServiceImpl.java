@@ -15,6 +15,8 @@ import fr.simplon.domedespuys.Repository.UserRepository;
 import fr.simplon.domedespuys.Service.Interfaces.IPurchaseProductService;
 import fr.simplon.domedespuys.Service.Interfaces.IPurchaseService;
 import lombok.AllArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -76,5 +78,10 @@ public class PurchaseServiceImpl implements IPurchaseService {
     @Override
     public List<Purchase> getCollection() {
         return purchaseRepository.findAll();
+    }
+
+    @Override
+    public Page<Purchase> getPage(Pageable pageable) {
+        return purchaseRepository.findAll(pageable);
     }
 }

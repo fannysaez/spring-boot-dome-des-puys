@@ -11,6 +11,8 @@ import fr.simplon.domedespuys.Repository.ProductRepository;
 import fr.simplon.domedespuys.Service.Interfaces.IImageService;
 import fr.simplon.domedespuys.Service.Interfaces.IProductService;
 import lombok.AllArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -95,5 +97,10 @@ public class ProductServiceImpl implements IProductService {
     @Override
     public List<Product> getCollection() {
         return productRepository.findAll();
+    }
+
+    @Override
+    public Page<Product> getPage(Pageable pageable) {
+        return productRepository.findAll(pageable);
     }
 }

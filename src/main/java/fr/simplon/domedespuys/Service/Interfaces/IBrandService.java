@@ -8,6 +8,7 @@ public interface IBrandService extends
         ICreate<Brand, BrandDTO>,
         IUpdate<Brand, BrandDTO>,
         ICollection<Brand>,
+        IPageCollection<Brand>,
         IGetItem<Brand>,
         IDelete
 {

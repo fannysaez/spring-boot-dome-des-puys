@@ -5,9 +5,11 @@ import fr.simplon.domedespuys.Entity.Image;
 import fr.simplon.domedespuys.Repository.ImageRepository;
 import fr.simplon.domedespuys.Service.Interfaces.IImageService;
 import fr.simplon.domedespuys.Views.ImageView;
+import fr.simplon.domedespuys.dto.PageResponse;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
 import java.util.Optional;
 
 @RestController
@@ -24,8 +26,9 @@ public class ImageController {
 
     @GetMapping
     @JsonView(ImageView.ImageListView.class)
-    public List<Image> getAllImages() {
-        return imageRepository.findAll();
+    public PageResponse<Image> getAllImages(
+            @PageableDefault(size = 20, sort = "id") Pageable pageable) {
+        return PageResponse.of(imageService.getPage(pageable));
     }
 
     @GetMapping("/{id}")

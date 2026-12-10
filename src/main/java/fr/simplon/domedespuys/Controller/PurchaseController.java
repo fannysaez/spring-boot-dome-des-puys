@@ -4,13 +4,15 @@ import com.fasterxml.jackson.annotation.JsonView;
 import fr.simplon.domedespuys.Entity.Purchase;
 import fr.simplon.domedespuys.Service.Interfaces.IPurchaseService;
 import fr.simplon.domedespuys.Views.PurchaseView;
+import fr.simplon.domedespuys.dto.PageResponse;
 import fr.simplon.domedespuys.dto.PurchasePostDTO;
 import fr.simplon.domedespuys.dto.PurchasePutDTO;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/purchases")
@@ -24,8 +26,9 @@ public class PurchaseController {
 
     @GetMapping
     @JsonView(PurchaseView.PurchaseListView.class)
-    public List<Purchase> getAllPurchases() {
-        return purchaseService.getCollection();
+    public PageResponse<Purchase> getAllPurchases(
+            @PageableDefault(size = 20, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable) {
+        return PageResponse.of(purchaseService.getPage(pageable));
     }
 
     @GetMapping("/{id}")

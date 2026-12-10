@@ -4,13 +4,14 @@ import com.fasterxml.jackson.annotation.JsonView;
 import fr.simplon.domedespuys.Entity.Product;
 import fr.simplon.domedespuys.Service.Interfaces.IProductService;
 import fr.simplon.domedespuys.Views.ProductView;
+import fr.simplon.domedespuys.dto.PageResponse;
 import fr.simplon.domedespuys.dto.ProductPostDTO;
 import fr.simplon.domedespuys.dto.ProductPutDTO;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/products")
@@ -24,8 +25,9 @@ public class ProductController {
 
     @GetMapping
     @JsonView(ProductView.ProductListView.class)
-    public List<Product> getAllProducts() {
-        return productService.getCollection();
+    public PageResponse<Product> getAllProducts(
+            @PageableDefault(size = 20, sort = "label") Pageable pageable) {
+        return PageResponse.of(productService.getPage(pageable));
     }
 
     @GetMapping("/{id}")
