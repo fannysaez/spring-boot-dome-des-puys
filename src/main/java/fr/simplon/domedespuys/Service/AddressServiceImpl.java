@@ -4,9 +4,9 @@ import fr.simplon.domedespuys.dto.AddressDTO;
 import fr.simplon.domedespuys.Entity.Address;
 import fr.simplon.domedespuys.Entity.User;
 import fr.simplon.domedespuys.Repository.AddressRepository;
-import fr.simplon.domedespuys.Repository.UserRepository;
 import fr.simplon.domedespuys.Service.Interfaces.IAddressService;
 import lombok.AllArgsConstructor;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -16,25 +16,26 @@ import java.time.LocalDateTime;
 public class AddressServiceImpl implements IAddressService {
 
     private AddressRepository addressRepository;
-    private UserRepository userRepository;
 
     @Override
     public Address create(AddressDTO dto) {
-        Address address = new Address();
-        address.setLine(dto.line);
-        address.setExtraLine(dto.extraLine);
-        address.setZipCode(dto.zipCode);
-        address.setCity(dto.city);
-        address.setCountry(dto.country);
-        address.setPhone(dto.phone);
-        address.setFirstname(dto.firstname);
-        address.setLastname(dto.lastname);
-        address.setCreatedAt(LocalDateTime.now());
+        Address address = null;
+        if (SecurityContextHolder.getContext().getAuthentication().getPrincipal() instanceof User user) {
+            address = new Address();
+            address.setLine(dto.line);
+            address.setExtraLine(dto.extraLine);
+            address.setZipCode(dto.zipCode);
+            address.setCity(dto.city);
+            address.setCountry(dto.country);
+            address.setPhone(dto.phone);
+            address.setFirstname(dto.firstname);
+            address.setLastname(dto.lastname);
+            address.setCreatedAt(LocalDateTime.now());
+            address.setUser(user);
 
-        User lambdaUser = userRepository.findAll().get(0);
-        address.setUser(lambdaUser);
-
-        return addressRepository.save(address);
+            address = addressRepository.save(address);
+        }
+        return address;
     }
 
     @Override
