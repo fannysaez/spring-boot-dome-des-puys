@@ -6,6 +6,8 @@ import fr.simplon.domedespuys.Entity.User;
 import fr.simplon.domedespuys.Repository.AddressRepository;
 import fr.simplon.domedespuys.Service.Interfaces.IAddressService;
 import lombok.AllArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
@@ -68,5 +70,13 @@ public class AddressServiceImpl implements IAddressService {
         } catch (Exception e) {
             return false;
         }
+    }
+
+    @Override
+    public Page<Address> getPage(Pageable pageable) {
+        if (SecurityContextHolder.getContext().getAuthentication().getPrincipal() instanceof User user) {
+            return addressRepository.findByUser(user, pageable);
+        }
+        return Page.empty(pageable);
     }
 }
