@@ -72,6 +72,7 @@ public class SecurityConfig {
                                 .requestMatchers(HttpMethod.PUT, "/api/brands/**").hasAuthority("ROLE_ADMIN")
                                 .requestMatchers(HttpMethod.DELETE, "/api/brands/**").hasAuthority("ROLE_ADMIN")
                                 .requestMatchers("/error").permitAll()
+                                .requestMatchers("/uploads/**").permitAll()
                                 .anyRequest().authenticated()
                 )
                 .exceptionHandling(e ->
